@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta charset="UTF-8">
+    <title>YKS Sayaç 26 | Geri Sayım</title>
+    <meta property="og:title" content="Ykssayac | 2026 YKS Geri Sayım ve Puan Hesaplama">
+    <meta property="og:description" content="2026 YKS'ye kaç gün kaldığını öğren, TYT-AYT ve LGS puanını gerçeğe en yakın şekilde hesapla!">
+    <meta property="og:image" content="ykssayac.jpg"> <meta property="og:url" content="https://SENINSITEN.netlify.app"> <meta property="og:type" content="website">
+    
+    <meta name="google-site-verification" content="Fc8j0cX8rg1AD9gRFiFtXW2Spg9hWV791HRoIq6rflU" />
+    <link rel="icon" href="ykssayac.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ORİJİNAL YKSSAYAC GENEL TASARIM --- */
+        body {
+            background: linear-gradient(135deg, #FF9933 0%, #FFFFFF 100%);
+            color: #333333; 
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column; 
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden; 
+        }
+
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: transparent; 
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px; 
+            object-fit: cover;
+        }
+
+        .header-title {
+            font-weight: 700;
+            font-size: 24px;
+            color: #1a2b4c; 
+        }
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .instagram-link {
+            color: #000000; 
+            font-weight: 800; 
+            font-size: 13px; 
+            text-decoration: none; 
+            margin-top: -2px; 
+            transition: color 0.3s;
+        }
+
+        .instagram-link:hover {
+            color: #FF9933; 
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #5c6b82; 
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #1a2b4c;
+        }
+
+        /* --- MENÜ (DROPDOWN) TASARIMI --- */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 15px; 
+        }
+
+        .dropdown-content {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 220px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            top: calc(100% + 15px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 10;
+            padding: 10px 0;
+        }
+
+        .dropdown-content a {
+            color: #5c6b82;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f8f9fa;
+            color: #FF9933; 
+            font-weight: 600;
+        }
+
+        .coaching-button {
+            background: linear-gradient(180deg, #FFCC00 0%, #FF9900 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(255, 153, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .coaching-button:hover {
+            box-shadow: 0 6px 12px rgba(255, 153, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- SAYAÇ TASARIMI --- */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+        .countdown-label {
+            font-size: 15px;
+            color: #33CCCC; 
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            width: 150px;
+            background: transparent; 
+            border: none;
+        }
+
+        .time-box span.number {
+            font-size: 110px; 
+            font-weight: 700;
+            color: #1a2b4c; 
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .time-box .label {
+            font-size: 18px;
+            color: #5c6b82;
+            text-transform: capitalize;
+            font-weight: 500;
+        }
+
+        .dot-separator {
+            font-size: 100px;
+            font-weight: 700;
+            color: #1a2b4c;
+            line-height: 1;
+            margin-top: -15px; 
+        }
+
+        /* --- HESAPLAMA EKRANLARI ORTAK TASARIMI --- */
+        .calc-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px; 
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(0,0,0,0.05); 
+            transition: transform 0.3s ease;
+        }
+        
+        body.dark-theme .calc-card {
+            background: #2d3748 !important;
+            border-color: #4a5568;
+        }
+
+        .calc-card h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #1a2b4c;
+            text-align: center;
+        }
+
+        .diploma-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .diploma-wrapper input[type="number"] {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .diploma-wrapper input[type="number"]:focus {
+            border-color: #FF9933;
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: #5c6b82;
+            cursor: pointer;
+        }
+
+        .tests-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .subject-table {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 8px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5c6b82;
+            font-weight: 600;
+        }
+
+        .subject-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr; 
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0; 
+            align-items: center;
+        }
+        
+        body.dark-theme .subject-row {
+            border-bottom-color: #4a5568;
+        }
+
+        .subject-name {
+            font-size: 0.9rem;
+            color: #1a2b4c;
+        }
+
+        .subject-row input[type="number"] {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.9rem;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .subject-row input[type="number"]:focus {
+            border-color: #FF9933;
+        }
+
+        .subject-row input[type="number"].net-input {
+            background-color: #fff8f0;
+            border-color: #FF9933;
+            color: #FF9933;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .ayt-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 20px;
+            background-color: #eee;
+            color: #5c6b82;
+            font-size: 0.85rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .tab-btn.active {
+            background-color: #FF9933;
+            color: white;
+        }
+
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            opacity: 1;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+        }
+
+        .qr-code { font-size: 24px; color: #33CCCC; }
+        .full-screen { font-size: 24px; color: #333333; }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .tests-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            .time-box span.number {
+                font-size: 70px;
+            }
+        }
+        
+        /* --- MOBİL UYUMLULUK (TELEFON EKRANLARI İÇİN) --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+                gap: 20px;
+                text-align: center;
+            }
+            .header-left {
+                justify-content: center;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .countdown { 
+                flex-wrap: wrap; 
+                gap: 15px; 
+            }
+            .dot-separator { 
+              display: block; 
+            font-size: 45px; 
+            margin-top: -10px;
+            }
+            .time-box {
+                width: 75px; 
+            }
+            .time-box span.number {
+                font-size: 55px; 
+            }
+            .time-box .label {
+                font-size: 14px;
+            }
+            .countdown-title {
+                font-size: 18px;
+                padding: 0 10px;
+            }
+            .tests-grid { 
+                grid-template-columns: 1fr; 
+            }
+            .calc-card {
+                padding: 15px;
+            }
+            .subject-table .table-header, 
+            .subject-row {
+                gap: 5px; 
+            }
+            .subject-name {
+                font-size: 0.8rem; 
+            }
+            .subject-row input[type="number"] {
+                padding: 6px 2px;
+                font-size: 0.85rem;
+            }
+            .diploma-wrapper {
+                flex-direction: column;
+                gap: 10px;
+            }
+            footer {
+                padding: 15px;
+            }
+        }
+        
+        /* --- AÇILIŞ (SPLASH) EKRANI TASARIMI --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FF9933 0%, #FFFFFF 100%); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999; 
+            transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+        }
+
+        #splash-screen img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%; 
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 25px;
+            animation: pulse 1.5s infinite; 
+        }
+
+        #splash-screen h2 {
+            color: #1a2b4c;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(0.95); }
+        }
+        
+        /* --- GECE MODU STİLLERİ --- */
+        body.dark-theme {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: #e2e8f0;
+        }
+
+        body.dark-theme .calc-card, 
+        body.dark-theme .dropdown-content,
+        body.dark-theme #ana-icerik {
+            background: #2d3748;
+            color: #e2e8f0;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-theme .header-title,
+        body.dark-theme .subject-name,
+        body.dark-theme nav a {
+            color: #ffffff;
+        }
+
+        body.dark-theme .instagram-link {
+            color: #cbd5e0;
+        }
+
+        body.dark-theme .subject-row input[type="number"],
+        body.dark-theme .diploma-wrapper input[type="number"] {
+            background: #1a202c;
+            color: white;
+            border-color: #4a5568;
+        }
+
+        body.dark-theme .subject-row input[type="number"].net-input {
+            background-color: #2b3a4a;
+        }
+        
+        /* --- GECE MODU BUTONU ÖZEL STİLİ --- */
+        #dark-mode-toggle {
+            background: #000000 !important; 
+            color: #ffffff; 
+            border: 1px solid #333;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            font-size: 1.2rem;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        #dark-mode-toggle:hover {
+            background: #333333 !important; 
+            transform: scale(1.1); 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-theme #dark-mode-toggle {
+            background: #ffffff !important; 
+            color: #000000;
+        }
+        
+        /* --- GECE MODU ÖZEL TASARIMI --- */
+        body.dark-theme {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%) !important;
+            background-attachment: fixed !important;
+            color: #e2e8f0 !important;
+        }
+
+        body.dark-theme .header-title,
+        body.dark-theme .time-box span.number,
+        body.dark-theme h3, body.dark-theme h4 {
+            color: #ffffff !important;
+        }
+
+        body.dark-theme nav a, 
+        body.dark-theme .instagram-link {
+            color: #cbd5e0 !important;
+        }
+
+        body.dark-theme .calc-card,
+        body.dark-theme .dropdown-content {
+            background: #2d3748 !important;
+            color: #ffffff !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        body.dark-theme input[type="number"] {
+            background: #1a202c !important;
+            color: #ffffff !important;
+            border-color: #4a5568 !important;
+        }
+
+        body.dark-theme .net-input {
+            background-color: #2b3a4a !important;
+        }
+
+        #dark-mode-toggle {
+            background: #000000;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+        body.dark-theme #dark-mode-toggle {
+            background: #ffffff;
+            color: #000000;
+        }
+        /* Gizleme Sınıfı */
+.hidden {
+    display: none !important;
+}
+
+/* Menü Butonları Tasarımı */
+.nav-btn {
+    padding: 10px 15px;
+    margin: 0 5px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.nav-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Pomodoro Paneli Tasarımı */
+.pomodoro-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    z-index: 1000;
+}
+
+.timer-display {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #e74c3c;
+}
+
+.action-btn, .mode-btn {
+    padding: 8px 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.action-btn {
+    background-color: #2ecc71;
+    color: white;
+    font-weight: bold;
+}
+
+.close-btn {
+    float: right;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+/* Sekme Butonlarının Konteyneri (Yan yana ve ortalı durmaları için) */
+.ayt-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Butonlar arası boşluk */
+    margin-bottom: 20px;
+}
+
+/* Sade Buton Tasarımı */
+.ayt-tabs .tab {
+    background-color: #ffffff;  /* Sade beyaz arka plan */
+    color: #000000;             /* Siyah font */
+    border: 1px solid #cccccc;  /* İnce, zarif açık gri çerçeve */
+    padding: 8px 18px;          /* İç boşluklar (Boyutlandırma) */
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 6px;         /* Köşeleri çok hafif yumuşatma */
+    transition: all 0.2s ease;  /* Yumuşak geçiş efekti */
+}
+
+/* Fareyle Üzerine Gelindiğinde (Hover) */
+.ayt-tabs .tab:hover {
+    border-color: #666666;      /* Çerçeve biraz koyulaşsın */
+    background-color: #fcfcfc;  /* Çok hafif bir renk değişimi */
+}
+
+/* Seçili (Aktif) Olan Butonun Tasarımı */
+.ayt-tabs .tab.active {
+    border: 2px solid #000000;  /* Seçili olanı belirginleştiren siyah çerçeve */
+    font-weight: bold;          /* Siyah ve kalın font */
+}
+    </style>
+</head>
+<body>
+    <div id="splash-screen">
+        <img src="ykssayac.jpg" alt="Ykssayac Profil">
+        <h2>Hoş Geldiniz</h2>
+    </div>
+
+    <div class="content-wrapper">
+        <header>
+            <div class="header-left">
+                <img src="ykssayac.jpg" alt="Logo" class="header-logo">
+                <div class="header-text">
+                    <div class="header-title">ykssayac</div>
+                    <a href="https://www.instagram.com/yks_sayac26" target="_blank" class="instagram-link">@yks_sayac26</a>
+                </div>
+            </div>
+            
+         <nav>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-btn">Ana Sayfa</a>
+            
+            <div class="dropdown">
+                <button id="yksAtlasBtn" class="nav-btn">YKS Atlas</button>
+                <div class="dropdown-content">
+                    <a href="#" id="menu-hesaplama">YKS Puan Hesaplama</a>
+                    <a href="#" id="menu-lgs">LGS Puan Hesaplama</a>
+                    <a href="#" id="menu-sayac">YKS Sayaç</a>
+                </div>
+            </div>
+            
+            <button id="pomodoroToggleBtn" class="nav-btn">🍅 Pomodoro</button>
+        </div>
+
+        <button id="dark-mode-toggle">🌙</button>
+    </nav>
+
+    <button class="coaching-button">KOÇLUK AL!</button>
+</header>
+        </header>
+
+        <div class="main-content" id="sayac-container">
+            <div class="countdown-title">2026 YKS'ye Kaç Gün Kaldı?</div>
+            <div class="countdown-label">ykssayac</div>
+            
+            <div class="countdown" id="countdown">
+                <div class="time-box">
+                    <span id="days" class="number">00</span>
+                    <div class="label">Gün</div>
+                </div>
+                <span class="dot-separator">•</span>
+                <div class="time-box">
+                    <span id="hours" class="number">00</span>
+                    <div class="label">Saat</div>
+                </div>
+                <span class="dot-separator">•</span>
+                <div class="time-box">
+                    <span id="minutes" class="number">00</span>
+                    <div class="label">Dakika</div>
+                </div>
+                <span class="dot-separator">•</span>
+                <div class="time-box">
+                    <span id="seconds" class="number">00</span>
+                    <div class="label">Saniye</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="puan-hesaplama-container" style="display: none; max-width: 900px; margin: 40px auto; width: 100%;">
+            <div class="calc-card">
+                <h3>Diploma Notu</h3>
+                <div class="calc-card" style="border-left: 5px solid #33CCCC;">
+                    <h3 style="color: #1a2b4c;">🎯 Hedef Sıralaman</h3>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                     <input type="number" id="hedefSiralama" placeholder="75000" style="width: 100%; max-width: 300px; padding: 12px; font-size: 1.1rem; border: 2px solid #edf2f7; border-radius: 8px; outline: none;">
+                        <p style="font-size: 0.85rem; color: #6c757d; margin: 0;">Hayalindeki sıralamayı yaz, analiz edelim.</p>
+                    </div>
+                    <div id="hedef-mesaj-kutusu"></div>
+                </div>
+                <div class="diploma-wrapper">
+                    <input type="number" id="diploma-notu" value="75" min="50" max="100" step="0.1">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="obp-kirik">
+                        Eğer bir önceki sene bir bölüme yerleştiyseniz <strong>bu kutucuğu işaretleyin.</strong>
+                    </label>
+                </div>
+            </div>
+
+            <div class="tests-grid">
+                <div class="calc-card">
+                    <h3>Temel Yeterlilik Testi (TYT)</h3>
+                    <div class="subject-table">
+                        <div class="table-header">
+                            <div></div>
+                            <div>Doğru</div>
+                            <div>Yanlış</div>
+                            <div>Net</div>
+                        </div>
+                        
+                        
+                        <div class="subject-row">
+                            
+                            <div class="subject-name"><strong>Türkçe:</strong> (40)</div>
+                            <div><input type="number" min="0" max="40" class="dogru-input"></div>
+                            <div><input type="number" min="0" max="40" class="yanlis-input"></div>
+                            <div><input type="number" readonly class="net-input" id="tyt-turkce" value="0"></div>
+                        </div>
+                        <div class="subject-row">
+                            <div class="subject-name"><strong>Sosyal:</strong> (20)</div>
+                            <div><input type="number" min="0" max="20" class="dogru-input"></div>
+                            <div><input type="number" min="0" max="20" class="yanlis-input"></div>
+                            <div><input type="number" readonly class="net-input" id="tyt-sosyal" value="0"></div>
+                        </div>
+                        <div class="subject-row">
+                            <div class="subject-name"><strong>Matematik:</strong> (40)</div>
+                            <div><input type="number" min="0" max="40" class="dogru-input"></div>
+                            <div><input type="number" min="0" max="40" class="yanlis-input"></div>
+                            <div><input type="number" readonly class="net-input" id="tyt-matematik" value="0"></div>
+                        </div>
+                        <div class="subject-row">
+                            <div class="subject-name"><strong>Fen:</strong> (20)</div>
+                            <div><input type="number" min="0" max="20" class="dogru-input"></div>
+                            <div><input type="number" min="0" max="20" class="yanlis-input"></div>
+                            <div><input type="number" readonly class="net-input" id="tyt-fen" value="0"></div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="calc-card">
+                    <h3>Alan Yetenek Testi (AYT)</h3>
+                    <div class="ayt-tabs">
+    <button class="tab active" data-bolum="sayisal">Sayısal</button>
+    <button class="tab" data-bolum="esagirlik">Eş. Ağırlık</button>
+    <button class="tab" data-bolum="sozel">Sözel</button>
+    <button class="tab" data-bolum="dil">Dil</button>
+</div>
+
+<div class="subject-table">
+    <div class="table-header">
+        <div></div>
+        <div>Doğru</div>
+        <div>Yanlış</div>
+        <div>Net</div>
+    </div>
+
+    <div id="sayisal" class="ders-grubu">
+        <div class="subject-row">
+            <div class="subject-name"><strong>Matematik:</strong> (40)</div>
+            <div><input type="number" min="0" max="40" class="dogru-input"></div>
+            <div><input type="number" min="0" max="40" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Fizik:</strong> (14)</div>
+            <div><input type="number" min="0" max="14" class="dogru-input"></div>
+            <div><input type="number" min="0" max="14" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Kimya:</strong> (13)</div>
+            <div><input type="number" min="0" max="13" class="dogru-input"></div>
+            <div><input type="number" min="0" max="13" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Biyoloji:</strong> (13)</div>
+            <div><input type="number" min="0" max="13" class="dogru-input"></div>
+            <div><input type="number" min="0" max="13" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+    </div>
+
+    <div id="esagirlik" class="ders-grubu" style="display: none;">
+        <div class="subject-row">
+            <div class="subject-name"><strong>Matematik:</strong> (40)</div>
+            <div><input type="number" min="0" max="40" class="dogru-input"></div>
+            <div><input type="number" min="0" max="40" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Edebiyat:</strong> (24)</div>
+            <div><input type="number" min="0" max="24" class="dogru-input"></div>
+            <div><input type="number" min="0" max="24" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Tarih-1:</strong> (10)</div>
+            <div><input type="number" min="0" max="10" class="dogru-input"></div>
+            <div><input type="number" min="0" max="10" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Coğrafya-1:</strong> (6)</div>
+            <div><input type="number" min="0" max="6" class="dogru-input"></div>
+            <div><input type="number" min="0" max="6" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+    </div>
+
+    <div id="sozel" class="ders-grubu" style="display: none;">
+        <div class="subject-row">
+            <div class="subject-name"><strong>Edebiyat:</strong> (24)</div>
+            <div><input type="number" min="0" max="24" class="dogru-input"></div>
+            <div><input type="number" min="0" max="24" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Tarih-1:</strong> (10)</div>
+            <div><input type="number" min="0" max="10" class="dogru-input"></div>
+            <div><input type="number" min="0" max="10" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Coğrafya-1:</strong> (6)</div>
+            <div><input type="number" min="0" max="6" class="dogru-input"></div>
+            <div><input type="number" min="0" max="6" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Tarih-2:</strong> (11)</div>
+            <div><input type="number" min="0" max="11" class="dogru-input"></div>
+            <div><input type="number" min="0" max="11" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Coğrafya-2:</strong> (11)</div>
+            <div><input type="number" min="0" max="11" class="dogru-input"></div>
+            <div><input type="number" min="0" max="11" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Felsefe Gr.:</strong> (12)</div>
+            <div><input type="number" min="0" max="12" class="dogru-input"></div>
+            <div><input type="number" min="0" max="12" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+        <div class="subject-row">
+            <div class="subject-name"><strong>Din Kültürü:</strong> (6)</div>
+            <div><input type="number" min="0" max="6" class="dogru-input"></div>
+            <div><input type="number" min="0" max="6" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+    </div>
+
+    <div id="dil" class="ders-grubu" style="display: none;">
+        <div class="subject-row">
+            <div class="subject-name"><strong>Yabancı Dil:</strong> (80)</div>
+            <div><input type="number" min="0" max="80" class="dogru-input"></div>
+            <div><input type="number" min="0" max="80" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" value="0"></div>
+        </div>
+    </div>
+</div>
+                            <div id="esagirlik" class="ders-grubu" style="display: none;">
+    <div class="subject-row">
+        <div class="subject-name"><strong>Matematik:</strong> (40)</div>
+        <div><input type="number" min="0" max="40" class="dogru-input"></div>
+        <div><input type="number" min="0" max="40" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Edebiyat:</strong> (24)</div>
+        <div><input type="number" min="0" max="24" class="dogru-input"></div>
+        <div><input type="number" min="0" max="24" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Tarih-1:</strong> (10)</div>
+        <div><input type="number" min="0" max="10" class="dogru-input"></div>
+        <div><input type="number" min="0" max="10" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Coğrafya-1:</strong> (6)</div>
+        <div><input type="number" min="0" max="6" class="dogru-input"></div>
+        <div><input type="number" min="0" max="6" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+</div>
+
+<div id="sozel" class="ders-grubu" style="display: none;">
+    <div class="subject-row">
+        <div class="subject-name"><strong>Edebiyat:</strong> (24)</div>
+        <div><input type="number" min="0" max="24" class="dogru-input"></div>
+        <div><input type="number" min="0" max="24" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Tarih-1:</strong> (10)</div>
+        <div><input type="number" min="0" max="10" class="dogru-input"></div>
+        <div><input type="number" min="0" max="10" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Coğrafya-1:</strong> (6)</div>
+        <div><input type="number" min="0" max="6" class="dogru-input"></div>
+        <div><input type="number" min="0" max="6" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Tarih-2:</strong> (11)</div>
+        <div><input type="number" min="0" max="11" class="dogru-input"></div>
+        <div><input type="number" min="0" max="11" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Coğrafya-2:</strong> (11)</div>
+        <div><input type="number" min="0" max="11" class="dogru-input"></div>
+        <div><input type="number" min="0" max="11" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Felsefe Grubu:</strong> (12)</div>
+        <div><input type="number" min="0" max="12" class="dogru-input"></div>
+        <div><input type="number" min="0" max="12" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+    <div class="subject-row">
+        <div class="subject-name"><strong>Din Kültürü:</strong> (6)</div>
+        <div><input type="number" min="0" max="6" class="dogru-input"></div>
+        <div><input type="number" min="0" max="6" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+</div>
+
+<div id="dil" class="ders-grubu" style="display: none;">
+    <div class="subject-row">
+        <div class="subject-name"><strong>Yabancı Dil:</strong> (80)</div>
+        <div><input type="number" min="0" max="80" class="dogru-input"></div>
+        <div><input type="number" min="0" max="80" class="yanlis-input"></div>
+        <div><input type="number" readonly class="net-input" value="0"></div>
+    </div>
+</div>
+                            
+                            
+    </div>
+   <div style="width: 100%; max-width: 800px; margin: 40px auto 0; clear: both; box-sizing: border-box;">
+    
+    <button id="yksHesaplaBtn" style="width: 100%; font-size: 1.2rem; padding: 18px; background-color: #ffb703; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.2s; letter-spacing: 0.5px;">
+        Tahmini Puan ve Sıralamayı Hesapla
+    </button>
+
+    <div id="yksSonucEkrani" style="display: none; width: 100%; margin-top: 20px; padding: 30px; background-color: #f8f9fa; border: 2px dashed #ccc; border-radius: 8px; box-sizing: border-box;">
+    </div>
+    
+</div>
+</div>
+
+        <div id="yksSonucEkrani" style="display: none; width: 100%; margin-top: 20px; padding: 30px; background-color: #f8f9fa; border: 2px dashed #ccc; border-radius: 8px; box-sizing: border-box;">
+        </div>
+    </div>
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hesapla-bolumu" style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #dee2e6;">
+               
+                
+                <div id="siralama-sonuc-kutusu" style="display: none; margin-top: 25px; padding: 25px; background: #fff5e6; border: 2px dashed #FF9933; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <h4 style="margin: 0 0 15px 0; color: #1a2b4c; font-size: 1.3rem;">📊 YKS Tahmini Sonuçların</h4>
+                    <div style="font-size: 1.2rem; color: #5c6b82; margin-bottom: 8px;">TYT Puanı: <strong id="sonuc-tyt-puan" style="color: #FF9933;">0.00</strong></div>
+                    <div style="font-size: 1.2rem; color: #5c6b82; margin-bottom: 15px;">AYT Puanı: <strong id="sonuc-ayt-puan" style="color: #FF9933;">0.00</strong></div>
+                    <div style="font-size: 1.5rem; margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,153,51,0.3); color: #1a2b4c;">
+                        Tahmini Sıralama: <strong id="sonuc-siralama" style="color: #33CCCC; font-size: 1.8rem;">-</strong>
+                        <div id="analiz-paneli" style="display: none; margin-top: 25px; border-top: 2px solid #eee; padding-top: 20px;">
+                            <h4 style="text-align: center; color: #1a2b4c; margin-bottom: 20px;">📊 Hedef Analiz Raporu</h4>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0;">
+                                    <span style="font-size: 0.8rem; color: #6c757d; display: block;">Güncel Durumun</span>
+                                    <strong id="analiz-guncel" style="font-size: 1.3rem; color: #33CCCC;">-</strong>
+                                </div>
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0;">
+                                    <span style="font-size: 0.8rem; color: #6c757d; display: block;">Hedeflediğin</span>
+                                    <strong id="analiz-hedef" style="font-size: 1.3rem; color: #1a2b4c;">-</strong>
+                                </div>
+                            </div>
+
+                            <div id="analiz-durum-mesaji" style="padding: 20px; border-radius: 12px; text-align: center; font-size: 0.95rem; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #6c757d; margin-top: 15px; font-style: italic;">
+                        *Bu sonuçlar 2025 verileri baz alınarak oluşturulmuş tahmindir.
+                    </p>
+                </div>
+            </div>
+        </div> 
+        
+        <div id="lgs-puan-hesaplama-container" style="display: none; max-width: 900px; margin: 40px auto; width: 100%;">
+            <div class="calc-card">
+                <h3 style="color: #FF9933;">LGS Puan Hesaplama</h3>
+                <p style="text-align: center; color: #6c757d; font-size: 0.9rem;">LGS'de 3 yanlış 1 doğruyu götürmektedir.</p>
+            </div>
+            <div class="calc-card">
+    <div class="subject-table">
+        <div class="table-header">
+            <div>Dersler</div>
+            <div>Doğru</div>
+            <div>Yanlış</div>
+            <div>Net</div>
+        </div>
+
+        <div class="subject-row lgs-row">
+            <div class="subject-name"><strong>Türkçe:</strong> (20)</div>
+            <div><input type="number" min="0" max="20" class="dogru-input"></div>
+            <div><input type="number" min="0" max="20" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" id="lgs-turkce-net" value="0"></div>
+        </div>
+
+        <div class="subject-row lgs-row">
+            <div class="subject-name"><strong>Matematik:</strong> (20)</div>
+            <div><input type="number" min="0" max="20" class="dogru-input"></div>
+            <div><input type="number" min="0" max="20" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" id="lgs-mat-net" value="0"></div>
+        </div>
+
+        <div class="subject-row lgs-row">
+            <div class="subject-name"><strong>Fen Bilimleri:</strong> (20)</div>
+            <div><input type="number" min="0" max="20" class="dogru-input"></div>
+            <div><input type="number" min="0" max="20" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" id="lgs-fen-net" value="0"></div>
+        </div>
+
+        <div class="subject-row lgs-row">
+            <div class="subject-name"><strong>İnkılap Tarihi:</strong> (10)</div>
+            <div><input type="number" min="0" max="10" class="dogru-input"></div>
+            <div><input type="number" min="0" max="10" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" id="lgs-inkilap-net" value="0"></div>
+        </div>
+
+        <div class="subject-row lgs-row">
+            <div class="subject-name"><strong>Din Kültürü:</strong> (10)</div>
+            <div><input type="number" min="0" max="10" class="dogru-input"></div>
+            <div><input type="number" min="0" max="10" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" id="lgs-din-net" value="0"></div>
+        </div>
+
+        <div class="subject-row lgs-row">
+            <div class="subject-name"><strong>Yabancı Dil:</strong> (10)</div>
+            <div><input type="number" min="0" max="10" class="dogru-input"></div>
+            <div><input type="number" min="0" max="10" class="yanlis-input"></div>
+            <div><input type="number" readonly class="net-input" id="lgs-dil-net" value="0"></div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 25px;">
+        <button id="lgsHesaplaBtn" style="width: 100%; max-width: 400px; font-size: 1.1rem; padding: 15px; background-color: #ffb703; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+            Tahmini Puanı Hesapla
+        </button>
+        
+        <div id="lgsSonucEkrani" style="display: none; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border: 2px dashed #ccc; border-radius: 8px; font-size: 1.2rem; color: #333;">
+        </div>
+    </div>
+</div>
+
+
+          
+            </div>
+        </div> 
+    </div> 
+    
+    <footer>
+        <div class="qr-code">▣</div>
+        <div class="full-screen">⛶</div>
+    </footer>
+
+    <script>
+        // --- AÇILIŞ EKRANINI (SPLASH) GİZLEME MANTIĞI ---
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const splash = document.getElementById('splash-screen');
+                if(splash) {
+                    splash.style.opacity = '0';
+                    splash.style.visibility = 'hidden';
+                }
+            }, 2000); 
+        });
+
+        // --- GERİ SAYIM İŞLEMİ ---
+        const examDate = new Date("June 20, 2026 10:15:00").getTime();
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = examDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<h2 style='color:#d32f2f; font-size:48px;'>Sınav Başladı! Başarılar!</h2>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }, 1000);
+
+        // --- MENÜ GÖRÜNÜM YÖNETİMİ ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const sayacContainer = document.getElementById('sayac-container');
+            const yksHesaplamaContainer = document.getElementById('puan-hesaplama-container');
+            const lgsHesaplamaContainer = document.getElementById('lgs-puan-hesaplama-container');
+            
+            const btnYksHesaplama = document.getElementById('menu-hesaplama');
+            const btnLgsHesaplama = document.getElementById('menu-lgs');
+            const btnAnasayfa = document.getElementById('menu-anasayfa');
+            const btnSayac = document.getElementById('menu-sayac');
+            
+            // --- GECE MODU ÇALIŞTIRMA KODU ---
+            const darkModeBtn = document.getElementById('dark-mode-toggle');
+
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-theme');
+                darkModeBtn.innerText = '☀️';
+            }
+
+            darkModeBtn.addEventListener('click', () => {
+                document.body.classList.toggle('dark-theme');
+                
+                if (document.body.classList.contains('dark-theme')) {
+                    localStorage.setItem('theme', 'dark');
+                    darkModeBtn.innerText = '☀️';
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    darkModeBtn.innerText = '🌙';
+                }
+            });
+
+            // Bütün ekranları gizleyen yardımcı fonksiyon
+            function ekranlariTemizle() {
+                sayacContainer.style.display = 'none';
+                yksHesaplamaContainer.style.display = 'none';
+                lgsHesaplamaContainer.style.display = 'none';
+
+                const dropdown = document.querySelector('.dropdown-content');
+                if (dropdown) {
+                    dropdown.style.display = 'none'; 
+                    setTimeout(() => {
+                        dropdown.style.display = ''; 
+                    }, 100);
+                }
+            }
+
+            // YKS Menüsüne Tıklanınca
+            btnYksHesaplama.addEventListener('click', function(e) {
+                e.preventDefault();
+                ekranlariTemizle();
+                yksHesaplamaContainer.style.display = 'block';
+            });
+
+            // LGS Menüsüne Tıklanınca
+            btnLgsHesaplama.addEventListener('click', function(e) {
+                e.preventDefault();
+                ekranlariTemizle();
+                lgsHesaplamaContainer.style.display = 'block';
+            });
+
+            // Ana Sayfa veya Sayaca Tıklanınca
+            const sayaciGoster = function(e) {
+                e.preventDefault();
+                ekranlariTemizle();
+                sayacContainer.style.display = 'flex';
+            };
+            btnAnasayfa.addEventListener('click', sayaciGoster);
+            btnSayac.addEventListener('click', sayaciGoster);
+
+            // --- YKS NET HESAPLAMA MANTIĞI (4 YANLIŞ 1 DOĞRU) ---
+            const yksRows = document.querySelectorAll('#puan-hesaplama-container .subject-row');
+            yksRows.forEach(row => {
+                const dogruInput = row.querySelector('.dogru-input');
+                const yanlisInput = row.querySelector('.yanlis-input');
+                const netInput = row.querySelector('.net-input');
+
+                if (dogruInput && yanlisInput && netInput) {
+                    const hesaplaNet = () => {
+                        let dogru = parseFloat(dogruInput.value) || 0;
+                        let yanlis = parseFloat(yanlisInput.value) || 0;
+                        let net = dogru - (yanlis / 4);
+                        netInput.value = net < 0 ? 0 : net; 
+                    };
+                    dogruInput.addEventListener('input', hesaplaNet);
+                    yanlisInput.addEventListener('input', hesaplaNet);
+                }
+            });
+
+            // --- YKS GERÇEKÇİ SIRALAMA MANTIĞI ---
+            const btnYksSiralama = document.getElementById('btn-siralamayi-hesapla');
+            const siralamaTablosu = [
+                { puan: 560, siralama: 100 }, { puan: 540, siralama: 2500 },
+                { puan: 520, siralama: 12000 }, { puan: 500, siralama: 28000 },
+                { puan: 480, siralama: 48000 }, { puan: 450, siralama: 85000 },
+                { puan: 400, siralama: 155000 }, { puan: 350, siralama: 260000 },
+                { puan: 300, siralama: 420000 }, { puan: 250, siralama: 750000 },
+                { puan: 200, siralama: 1300000 }
+            ];
+            
+            function siralamaBul(puan) {
+                if (puan >= 560) return "100'den iyi!";
+                if (puan <= 180) return "1.5 Milyon+";
+                for (let i = 0; i < siralamaTablosu.length - 1; i++) {
+                    let ust = siralamaTablosu[i], alt = siralamaTablosu[i+1];
+                    if (puan <= ust.puan && puan >= alt.puan) {
+                        let tahmini = alt.siralama - (((puan - alt.puan) / (ust.puan - alt.puan)) * (alt.siralama - ust.siralama));
+                        return Math.floor(tahmini);
+                    }
+                }
+                return "-";
+            }
+
+            btnYksSiralama.addEventListener('click', function() {
+                const tumNetler = document.querySelectorAll('#puan-hesaplama-container .net-input');
+                let tTr = parseFloat(tumNetler[0].value) || 0, tSos = parseFloat(tumNetler[1].value) || 0;
+                let tMat = parseFloat(tumNetler[2].value) || 0, tFen = parseFloat(tumNetler[3].value) || 0;
+                let aMat = parseFloat(tumNetler[4].value) || 0, aFiz = parseFloat(tumNetler[5].value) || 0;
+                let aKim = parseFloat(tumNetler[6].value) || 0, aBiy = parseFloat(tumNetler[7].value) || 0;
+
+                if ((tTr+tSos+tMat+tFen+aMat+aFiz+aKim+aBiy) === 0) {
+                    alert("Lütfen tahmini sıralama için netlerinizi giriniz."); return;
+                }
+
+                const diplomaNotu = parseFloat(document.getElementById('diploma-notu').value) || 0;
+                const isKirik = document.getElementById('obp-kirik').checked;
+                const obpPuan = diplomaNotu * (isKirik ? 0.3 : 0.6); 
+
+                let hamTYT = 100 + (tTr * 3.3) + (tSos * 3.4) + (tMat * 3.3) + (tFen * 3.4);
+                let yerlestirmeTYT = Math.min(560, hamTYT + obpPuan);
+
+                let hamAYT = 100 + (tTr * 1.32) + (tSos * 1.36) + (tMat * 1.32) + (tFen * 1.36) + 
+                             (aMat * 3.0) + (aFiz * 2.85) + (aKim * 3.07) + (aBiy * 3.07);
+                let yerlestirmeAYT = Math.min(560, hamAYT + obpPuan);
+
+                let nihaiSiralama = siralamaBul(yerlestirmeAYT);
+                
+                // --- HEDEF ANALİZ TETİKLEYİCİSİ ---
+                const hedefGirdisi = document.getElementById('hedef-siralama');
+                const analizPaneli = document.getElementById('analiz-paneli');
+                const hedefDegeri = parseInt(hedefGirdisi.value);
+
+                if (hedefDegeri > 0) {
+                    analizPaneli.style.display = 'block';
+                    
+                    document.getElementById('analiz-guncel').innerText = new Intl.NumberFormat('tr-TR').format(nihaiSiralama);
+                    document.getElementById('analiz-hedef').innerText = new Intl.NumberFormat('tr-TR').format(hedefDegeri);
+
+                    const mesajAlani = document.getElementById('analiz-durum-mesaji');
+
+                    if (nihaiSiralama <= hedefDegeri) {
+                        mesajAlani.style.backgroundColor = '#d1fae5';
+                        mesajAlani.style.color = '#065f46';
+                        mesajAlani.style.border = '1px solid #34d399';
+                        mesajAlani.innerHTML = `✨ <b>Tebrikler!</b> Mevcut netlerinle hedefine ulaşıyorsun. Hedefinden <b>${new Intl.NumberFormat('tr-TR').format(hedefDegeri - nihaiSiralama)}</b> kişi daha öndesin!`;
+                    } else {
+                        mesajAlani.style.backgroundColor = '#fff7ed';
+                        mesajAlani.style.color = '#9a3412';
+                        mesajAlani.style.border = '1px solid #fb923c';
+                        
+                        let fark = nihaiSiralama - hedefDegeri;
+                        let tavsiyeNet = Math.ceil(fark / 15000) + 1; 
+
+                        mesajAlani.innerHTML = `
+                            🚀 <b>Hedefine Ulaşmak İçin;</b><br>
+                            Sıralamanı <b>${new Intl.NumberFormat('tr-TR').format(fark)}</b> kişi daha öne çekmelisin.<br>
+                            <div style="margin-top:10px; font-weight:bold; font-size: 0.9rem;">
+                                💡 Tavsiye: AYT alanında yapacağın yaklaşık +${tavsiyeNet} net seni hedefine uçurabilir!
+                            </div>
+                        `;
+                    }
+                }
+                
+                document.getElementById('sonuc-tyt-puan').innerText = yerlestirmeTYT.toFixed(2);
+                document.getElementById('sonuc-ayt-puan').innerText = yerlestirmeAYT.toFixed(2);
+                document.getElementById('sonuc-siralama').innerText = (typeof nihaiSiralama === 'number') 
+                    ? new Intl.NumberFormat('tr-TR').format(nihaiSiralama) : nihaiSiralama;
+
+                const kutu = document.getElementById('siralama-sonuc-kutusu');
+                kutu.style.display = 'block';
+                kutu.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            });
+
+            // --- LGS NET HESAPLAMA (3 YANLIŞ 1 DOĞRU) ---
+            const lgsRows = document.querySelectorAll('.lgs-row');
+            lgsRows.forEach(row => {
+                const dInput = row.querySelector('.dogru-input'), yInput = row.querySelector('.yanlis-input'), nInput = row.querySelector('.net-input');
+                const hesaplaLgsNet = () => {
+                    let n = (parseFloat(dInput.value) || 0) - ((parseFloat(yInput.value) || 0) / 3);
+                    nInput.value = n < 0 ? 0 : n.toFixed(2);
+                };
+                dInput.addEventListener('input', hesaplaLgsNet); yInput.addEventListener('input', hesaplaLgsNet);
+            });
+
+            // --- LGS PUAN VE YÜZDELİK TAHMİNİ ---
+            document.getElementById('btn-lgs-hesapla').addEventListener('click', function() {
+                const lgsNetler = document.querySelectorAll('.lgs-row .net-input');
+                let nTur = parseFloat(lgsNetler[0].value) || 0, nMat = parseFloat(lgsNetler[1].value) || 0;
+                let nFen = parseFloat(lgsNetler[2].value) || 0, nInk = parseFloat(lgsNetler[3].value) || 0;
+                let nDin = parseFloat(lgsNetler[4].value) || 0, nDil = parseFloat(lgsNetler[5].value) || 0;
+
+                if ((nTur + nMat + nFen + nInk + nDin + nDil) === 0) {
+                    alert("Lütfen netlerinizi giriniz."); return;
+                }
+
+                let lgsPuan = Math.min(500, 194.7 + (nTur * 5.3) + (nMat * 4.9) + (nFen * 4.1) + (nInk * 1.6) + (nDin * 1.6) + (nDil * 1.6));
+                
+                let yuzdelik = 99.9;
+                if (lgsPuan >= 490) yuzdelik = 0.05; else if (lgsPuan >= 470) yuzdelik = 0.5;
+                else if (lgsPuan >= 450) yuzdelik = 1.8; else if (lgsPuan >= 420) yuzdelik = 5.2;
+                else if (lgsPuan >= 380) yuzdelik = 12.5; else if (lgsPuan >= 300) yuzdelik = 35.0;
+                else if (lgsPuan >= 250) yuzdelik = 65.0;
+
+                document.getElementById('lgs-puan').innerText = lgsPuan.toFixed(2);
+                document.getElementById('lgs-yuzdelik').innerText = "% " + yuzdelik.toFixed(2);
+                
+                const lgsKutu = document.getElementById('lgs-sonuc-kutusu');
+                lgsKutu.style.display = 'block';
+                lgsKutu.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            });
+
+        });
+        
+        // --- 4. AŞAMA: PWA KAYIT (Uygulama Olarak Yükleme) ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Uygulama hazır!'))
+                    .catch(err => console.log('Hata oluştu:', err));
+            });
+            
+        }
+        
+        
+    </script>
+    <div id="pomodoroPanel" class="pomodoro-panel hidden">
+    <div class="pomodoro-header">
+        <h3>Pomodoro</h3>
+        <button id="closePomodoro" class="close-btn">X</button>
+    </div>
+    
+    <div class="timer-display" id="timerDisplay">25:00</div>
+    
+    <div class="pomodoro-controls">
+        <button id="startTimer" class="action-btn">Başlat</button>
+        <button id="resetTimer" class="action-btn">Sıfırla</button>
+    </div>
+    
+    <div class="pomodoro-modes">
+        <button id="workMode" class="mode-btn active">Odak (25dk)</button>
+        <button id="breakMode" class="mode-btn">Mola (5dk)</button>
+    </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    // ----------------------------------------------------
+    // 1. POMODORO KODLARI
+    // ----------------------------------------------------
+    const pomodoroToggleBtn = document.getElementById('pomodoroToggleBtn');
+    const pomodoroPanel = document.getElementById('pomodoroPanel');
+    const closePomodoro = document.getElementById('closePomodoro');
+
+    if(pomodoroToggleBtn && pomodoroPanel) {
+        pomodoroToggleBtn.addEventListener('click', () => {
+            pomodoroPanel.classList.toggle('hidden');
+        });
+    }
+
+    if(closePomodoro && pomodoroPanel) {
+        closePomodoro.addEventListener('click', () => {
+            pomodoroPanel.classList.add('hidden');
+        });
+    }
+
+    let timer;
+    let timeLeft = 25 * 60;
+    let isRunning = false;
+
+    const timerDisplay = document.getElementById('timerDisplay');
+    const startBtn = document.getElementById('startTimer');
+    const resetBtn = document.getElementById('resetTimer');
+    const workModeBtn = document.getElementById('workMode');
+    const breakModeBtn = document.getElementById('breakMode');
+
+    function updateDisplay() {
+        if(!timerDisplay) return;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    if(startBtn) {
+        startBtn.addEventListener('click', () => {
+            if (isRunning) {
+                clearInterval(timer);
+                startBtn.textContent = 'Devam Et';
+                isRunning = false;
+            } else {
+                timer = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateDisplay();
+                    } else {
+                        clearInterval(timer);
+                        alert("Süre doldu! İyi iş çıkardın.");
+                        startBtn.textContent = 'Başlat';
+                        isRunning = false;
+                    }
+                }, 1000);
+                startBtn.textContent = 'Duraklat';
+                isRunning = true;
+            }
+        });
+    }
+
+    if(resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            isRunning = false;
+            startBtn.textContent = 'Başlat';
+            timeLeft = 25 * 60; 
+            updateDisplay();
+        });
+    }
+
+    if(workModeBtn) {
+        workModeBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            isRunning = false;
+            startBtn.textContent = 'Başlat';
+            timeLeft = 25 * 60;
+            if(timerDisplay) timerDisplay.style.color = '#e74c3c'; 
+            updateDisplay();
+        });
+    }
+
+    if(breakModeBtn) {
+        breakModeBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            isRunning = false;
+            startBtn.textContent = 'Başlat';
+            timeLeft = 5 * 60;
+            if(timerDisplay) timerDisplay.style.color = '#3498db'; 
+            updateDisplay();
+        });
+    }
+    updateDisplay();
+
+    // ----------------------------------------------------
+    // 2. ALAN (AYT) SEKME DEĞİŞTİRME KODLARI
+    // ----------------------------------------------------
+    const aytButonlari = document.querySelectorAll('.ayt-tabs .tab');
+    const aytGruplari = document.querySelectorAll('.ders-grubu');
+
+    if (aytButonlari.length > 0) {
+        aytButonlari.forEach(buton => {
+            buton.addEventListener('click', function() {
+                aytButonlari.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                aytGruplari.forEach(grup => grup.style.display = 'none');
+                const secilenBolum = this.getAttribute('data-bolum');
+                const acilacakGrup = document.getElementById(secilenBolum);
+                if (acilacakGrup) {
+                    acilacakGrup.style.display = 'block';
+                }
+            });
+        });
+    }
+
+    // ----------------------------------------------------
+    // 3. OTOMATİK NET HESAPLAMA KODLARI (YKS /4, LGS /3)
+    // ----------------------------------------------------
+    const dersSatirlari = document.querySelectorAll('.subject-row');
+    
+    dersSatirlari.forEach(satir => {
+        const dogruInput = satir.querySelector('.dogru-input');
+        const yanlisInput = satir.querySelector('.yanlis-input');
+        const netInput = satir.querySelector('.net-input');
+
+        if(dogruInput && yanlisInput && netInput) {
+            const netiHesapla = () => {
+                let dogru = parseFloat(dogruInput.value) || 0;
+                let yanlis = parseFloat(yanlisInput.value) || 0;
+                let net = 0;
+                
+                if(satir.classList.contains('lgs-row')) {
+                    net = dogru - (yanlis / 3);
+                } else {
+                    net = dogru - (yanlis / 4);
+                }
+                netInput.value = net.toFixed(2);
+            };
+            dogruInput.addEventListener('input', netiHesapla);
+            yanlisInput.addEventListener('input', netiHesapla);
+        }
+    });
+
+    // ----------------------------------------------------
+    // 4. LGS PUAN HESAPLAMA BUTONU VE FORMÜLÜ
+    // ----------------------------------------------------
+    const lgsHesaplaBtn = document.getElementById('lgsHesaplaBtn');
+    const lgsSonucEkrani = document.getElementById('lgsSonucEkrani');
+
+    if (lgsHesaplaBtn && lgsSonucEkrani) {
+        lgsHesaplaBtn.addEventListener('click', () => {
+            let turkceNet = parseFloat(document.getElementById('lgs-turkce-net')?.value) || 0;
+            let matNet = parseFloat(document.getElementById('lgs-mat-net')?.value) || 0;
+            let fenNet = parseFloat(document.getElementById('lgs-fen-net')?.value) || 0;
+            let inkilapNet = parseFloat(document.getElementById('lgs-inkilap-net')?.value) || 0;
+            let dinNet = parseFloat(document.getElementById('lgs-din-net')?.value) || 0;
+            let dilNet = parseFloat(document.getElementById('lgs-dil-net')?.value) || 0;
+
+            const tabanPuan = 194.76;
+            const turkceKatsayi = 3.67;
+            const matKatsayi = 4.95;
+            const fenKatsayi = 4.07;
+            const inkilapKatsayi = 1.68;
+            const dinKatsayi = 1.94;
+            const dilKatsayi = 1.63;
+
+            let tahminiPuan = tabanPuan + (turkceNet * turkceKatsayi) + (matNet * matKatsayi) + (fenNet * fenKatsayi) + (inkilapNet * inkilapKatsayi) + (dinNet * dinKatsayi) + (dilNet * dilKatsayi);
+
+            if (tahminiPuan > 500) tahminiPuan = 500;
+            if (tahminiPuan < 100) tahminiPuan = 100;
+
+            lgsSonucEkrani.style.display = 'block';
+            lgsSonucEkrani.innerHTML = `
+                <div style="text-align: center;">
+                    <h3 style="margin-bottom: 10px; color: #333;">LGS Sonucun</h3>
+                    <p style="font-size: 1.8rem; font-weight: bold; color: #ffb703; margin: 0;">
+                        ${tahminiPuan.toFixed(2)} Puan
+                    </p>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 8px;">
+                        *Standart sapma yıllara göre değiştiği için yaklaşık katsayılarla hesaplanmıştır.
+                    </p>
+                </div>
+            `;
+        });
+    }
+
+    // ----------------------------------------------------
+   // ----------------------------------------------------
+    // 5. YKS PUAN, SIRALAMA VE HEDEF HESAPLAMA BUTONU
+    // ----------------------------------------------------
+    const yksHesaplaBtn = document.getElementById('yksHesaplaBtn');
+    const yksSonucEkrani = document.getElementById('yksSonucEkrani');
+
+    if (yksHesaplaBtn && yksSonucEkrani) {
+        yksHesaplaBtn.addEventListener('click', () => {
+            // TYT Netleri
+            let tytTr = parseFloat(document.getElementById('tyt-turkce')?.value) || 0;
+            let tytSos = parseFloat(document.getElementById('tyt-sosyal')?.value) || 0;
+            let tytMat = parseFloat(document.getElementById('tyt-mat')?.value) || 0;
+            let tytFen = parseFloat(document.getElementById('tyt-fen')?.value) || 0;
+
+            // AYT Sayısal Netleri
+            let aytSayMat = 0, aytFiz = 0, aytKim = 0, aytBiy = 0;
+            const sayisalGrup = document.getElementById('sayisal');
+            if(sayisalGrup) {
+                const sayInputs = sayisalGrup.querySelectorAll('.net-input');
+                aytSayMat = parseFloat(sayInputs[0]?.value) || 0;
+                aytFiz = parseFloat(sayInputs[1]?.value) || 0;
+                aytKim = parseFloat(sayInputs[2]?.value) || 0;
+                aytBiy = parseFloat(sayInputs[3]?.value) || 0;
+            }
+
+            // AYT Eşit Ağırlık Netleri
+            let aytEaMat = 0, aytEd = 0, aytTar1 = 0, aytCog1 = 0;
+            const eaGrup = document.getElementById('esagirlik');
+            if(eaGrup) {
+                const eaInputs = eaGrup.querySelectorAll('.net-input');
+                aytEaMat = parseFloat(eaInputs[0]?.value) || 0;
+                aytEd = parseFloat(eaInputs[1]?.value) || 0;
+                aytTar1 = parseFloat(eaInputs[2]?.value) || 0;
+                aytCog1 = parseFloat(eaInputs[3]?.value) || 0;
+            }
+
+            // Puan Hesaplamaları
+            let tytPuan = 100 + (tytTr * 3.3) + (tytSos * 3.4) + (tytMat * 3.3) + (tytFen * 3.4);
+            if(tytPuan > 500) tytPuan = 500;
+
+            let aytSayPuan = 100 + (tytTr * 1.32) + (tytSos * 1.36) + (tytMat * 1.32) + (tytFen * 1.36) + 
+                             (aytSayMat * 3.0) + (aytFiz * 2.85) + (aytKim * 3.07) + (aytBiy * 3.07);
+            if(aytSayPuan > 500) aytSayPuan = 500;
+
+            let aytEaPuan = 100 + (tytTr * 1.32) + (tytSos * 1.36) + (tytMat * 1.32) + (tytFen * 1.36) + 
+                            (aytEaMat * 3.0) + (aytEd * 3.0) + (aytTar1 * 2.8) + (aytCog1 * 3.33);
+            if(aytEaPuan > 500) aytEaPuan = 500;
+
+            // Sıralama Hesaplama Formülü (Gerçeğe yakın bir eğri algoritması)
+            const siralamaHesapla = (puan) => Math.max(1, Math.floor(3500000 / Math.pow((puan / 100), 3.5)));
+            
+            let tytSira = siralamaHesapla(tytPuan);
+            let aytSaySira = siralamaHesapla(aytSayPuan);
+            let aytEaSira = siralamaHesapla(aytEaPuan);
+
+            // Hedef Sıralama Mantığı
+            let hedefInput = document.getElementById('hedefSiralama')?.value;
+            let hedefMesaji = "";
+            
+            if (hedefInput && hedefInput > 0) {
+                let hedef = parseInt(hedefInput);
+                // Kullanıcının en iyi yaptığı alanı baz alalım
+                let enIyiSira = Math.min(aytSaySira, aytEaSira); 
+                let fark = enIyiSira - hedef;
+
+                if (fark <= 0) {
+                    hedefMesaji = `
+                        <div style="margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 8px; border: 1px solid #c3e6cb; text-align: center; font-size: 1.1rem;">
+                            🎉 <strong>Tebrikler!</strong> Girdiğin netlerle hedeflediğin sıralamanın içine giriyorsun. Aynen devam!
+                        </div>`;
+                } else {
+                    hedefMesaji = `
+                        <div style="margin-top: 20px; padding: 15px; background-color: #fff3cd; color: #856404; border-radius: 8px; border: 1px solid #ffeeba; text-align: center; font-size: 1.1rem;">
+                            🚀 <strong>Hedefine yaklaşıyorsun!</strong> En iyi alanında hedefinden yaklaşık <strong>${fark.toLocaleString('tr-TR')}</strong> kişi geridesin. Biraz daha net artırarak başarabilirsin!
+                        </div>`;
+                }
+            }
+
+            // Sonuçları Ekranda Gösterme
+            yksSonucEkrani.style.display = 'block';
+        // Sonuçları Geniş Ekrana Uygun Gösterme
+            yksSonucEkrani.style.display = 'block';
+           // Sonuçları Geniş Ekrana Uygun Gösterme
+            yksSonucEkrani.style.display = 'block';
+            yksSonucEkrani.innerHTML = `
+                <h3 style="text-align: center; margin-bottom: 25px; color: #333; font-size: 1.5rem;">YKS Tahmini Sonuçların</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%;">
+                    
+                    <div style="background: #fff; padding: 15px 5px; border-radius: 10px; border: 1px solid #eee; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.04);">
+                        <strong style="color: #7f8c8d; font-size: 0.95rem;">TYT</strong><br>
+                        <div style="margin: 10px 0;"><span style="font-size: 1.5rem; color: #e67e22; font-weight: 800;">${tytPuan.toFixed(2)}</span></div>
+                        <span style="font-size: 0.85rem; color: #95a5a6;">Sıra: <strong style="color: #333;">${tytSira.toLocaleString('tr-TR')}</strong></span>
+                    </div>
+                    
+                    <div style="background: #fff; padding: 15px 5px; border-radius: 10px; border: 1px solid #eee; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.04);">
+                        <strong style="color: #7f8c8d; font-size: 0.95rem;">SAYISAL</strong><br>
+                        <div style="margin: 10px 0;"><span style="font-size: 1.5rem; color: #3498db; font-weight: 800;">${aytSayPuan.toFixed(2)}</span></div>
+                        <span style="font-size: 0.85rem; color: #95a5a6;">Sıra: <strong style="color: #333;">${aytSaySira.toLocaleString('tr-TR')}</strong></span>
+                    </div>
+                    
+                    <div style="background: #fff; padding: 15px 5px; border-radius: 10px; border: 1px solid #eee; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.04);">
+                        <strong style="color: #7f8c8d; font-size: 0.95rem;">EŞİT AĞIRLIK</strong><br>
+                        <div style="margin: 10px 0;"><span style="font-size: 1.5rem; color: #2ecc71; font-weight: 800;">${aytEaPuan.toFixed(2)}</span></div>
+                        <span style="font-size: 0.85rem; color: #95a5a6;">Sıra: <strong style="color: #333;">${aytEaSira.toLocaleString('tr-TR')}</strong></span>
+                    </div>
+
+                </div>
+
+                <div style="max-width: 700px; margin: 20px auto 0;">
+                    ${hedefMesaji}
+                </div>
+
+                <p style="text-align: center; font-size: 0.85rem; color: #95a5a6; margin-top: 25px; line-height: 1.5;">
+                    *Sıralamalar gerçeğe yakın istatistiksel bir formülle hesaplanmış yaklaşık değerlerdir.
+                </p>
+            `;
+        });
+    }
+// --- MOBİLDE MENÜNÜN TAKILI KALMASINI ÇÖZEN KOD ---
+    document.addEventListener('click', function(event) {
+        const dropdown = document.querySelector('.dropdown');
+        const dropdownContent = document.querySelector('.dropdown-content');
+        
+        // Tıklanan yerin menü dışı mı yoksa menü içindeki bir link (A) mi olduğunu kontrol et
+        const isOutsideClick = !dropdown.contains(event.target);
+        const isDropdownLinkClick = dropdownContent.contains(event.target) && event.target.tagName === 'A';
+
+        // Eğer dışarıya veya menüdeki seçeneklerden birine tıklandıysa
+        if (isOutsideClick || isDropdownLinkClick) {
+            // 1. Menüyü ekrandan anında gizle
+            dropdownContent.style.opacity = '0';
+            dropdownContent.style.visibility = 'hidden';
+            
+            // 2. Telefondaki "üzerinde basılı kalma (hover)" odağını temizle
+            document.activeElement.blur(); 
+            
+            // 3. Menünün bir sonraki tıklamada bozulmaması için geçici stilleri 300ms sonra sıfırla
+            setTimeout(() => {
+                dropdownContent.style.opacity = '';
+                dropdownContent.style.visibility = '';
+            }, 300);
+        }
+    });
+});
+</script>
+</body>
+</html>
